@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Kadam — Freelance Python Developer | Backend & Web Applications</title>
+  <meta name="description" content="Yash Kadam is a Freelance Python Developer from Mumbai building backend systems, custom business web applications, APIs, and practical software solutions." />
+  <meta property="og:title" content="Yash Kadam — Freelance Python Developer" />
+  <meta property="og:description" content="Building practical software, Python backend systems, and custom web applications for businesses, startups, and agencies." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%2338bdf8'%3EYK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elevated: #0d1322;
+      --surface: #11192c;
+      --surface-hover: #162038;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --white: #f8fafc;
+      --accent: #38bdf8;
+      --accent-2: #3b82f6;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --success: #10b981;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --max-w: 1140px;
+      --nav-h: 72px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-h);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #070b14;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--white);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #070b14;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.32);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--white);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    .hamburger {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--white);
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: rgba(13, 19, 34, 0.98);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px 28px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-weight: 500;
+      transition: background var(--transition);
+    }
+
+    .mobile-menu a:hover {
+      background: var(--surface);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: calc(var(--nav-h) + 64px) 0 88px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: 8%;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-grid > * {
+      min-width: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--white) 20%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* Hero Code / Architecture Card */
+    .hero-visual {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .visual-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.3);
+    }
+
+    .visual-body {
+      padding: 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .code-key { color: #7dd3fc; }
+    .code-str { color: #6ee7b7; }
+    .code-fn { color: #93c5fd; }
+    .code-cm { color: #64748b; }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 88px 0;
+    }
+
+    section.alt-bg {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .info-label {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    .info-value {
+      font-size: 0.92rem;
+      color: var(--white);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+    }
+
+    .project-preview {
+      height: 150px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .project-category {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .preview-mock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .project-summary {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tech-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .skill-group h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* ── BACKGROUND / TIMELINE ── */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .timeline-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .timeline-card h3 {
+      font-size: 1.08rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .timeline-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: border-color var(--transition);
+    }
+
+    .contact-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .contact-item-label {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+    }
+
+    .contact-item-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .copyright {
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 18px 22px;
+      font-weight: 600;
+      color: var(--white);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+
+    .faq-item p {
+      padding: 0 22px 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .process-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .process-step h3 {
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .process-step p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ── MODAL ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 620px;
+      width: 100%;
+      padding: 32px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+
+    .modal-section {
+      margin-top: 18px;
+    }
+
+    .modal-section h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .modal-section p,
+    .modal-section li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .modal-section ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+      .hamburger {
+        display: inline-flex;
+      }
+      .services-grid,
+      .projects-grid,
+      .skills-grid,
+      .timeline,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 64px 0;
+      }
+      .hero {
+        padding: calc(var(--nav-h) + 40px) 0 64px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Yash Kadam Home">
+        <span class="brand-mark">YK</span>
+        <span>Yash Kadam</span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-primary">Let's Talk</a>
+  </div>
+
+  <!-- HERO -->
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Available for Freelance &amp; Backend Projects
+          </div>
+          <h1><span>Building Custom Software</span> &amp; Web Applications for Businesses</h1>
+          <p class="hero-desc">
+            I develop tailored software solutions, backend systems, business applications, and workflow tools designed around real business requirements.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Discuss Your Project</a>
+            <a href="#projects" class="btn btn-secondary">View My Work</a>
+            <a href="assets/documents/Yash_Kadam_Python_Backend_Developer_Resume.pdf" download="Yash_Kadam_Python_Backend_Developer_Resume.pdf" class="btn btn-secondary" id="resumeBtn">Download Resume</a>
+          </div>
+          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 28px;">
+            <a href="https://github.com/Yash2910-7" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" aria-label="GitHub Profile">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/yash-kadam-8229b135a/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" aria-label="LinkedIn Profile">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>Focus:</strong> Python &amp; Web Applications</div>
+            <div><strong>Location:</strong> Mumbai, India</div>
+            <div><strong>Education:</strong> BSc IT Graduate</div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Developer profile summary in code">
+          <div class="visual-header">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <span>developer_profile.py</span>
+          </div>
+          <pre class="visual-body"><code><span class="code-cm"># Yash Kadam — Python &amp; Backend Developer</span>
+<span class="code-key">developer</span> = {
+    <span class="code-str">"name"</span>: <span class="code-str">"Yash Kadam"</span>,
+    <span class="code-str">"role"</span>: <span class="code-str">"Freelance Python Developer"</span>,
+    <span class="code-str">"location"</span>: <span class="code-str">"Mumbai, India"</span>,
+    <span class="code-str">"focus"</span>: [
+        <span class="code-str">"Backend Systems &amp; APIs"</span>,
+        <span class="code-str">"Custom Business Web Apps"</span>,
+        <span class="code-str">"Automation &amp; Data Tools"</span>,
+    ],
+    <span class="code-str">"open_for"</span>: <span class="code-str">"Freelance &amp; Agency Support"</span>
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">About Me</div>
+          <h2 class="section-title">Practical Engineering, Clear Communication</h2>
+          <p class="section-subtitle">Focused on writing clean, maintainable Python code that solves real operational problems.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <p>
+              I'm a <strong>BSc Information Technology</strong> graduate from RADAV College, Mumbai, with a strong foundation in Python programming and Object-Oriented Programming.
+            </p>
+            <p>
+              I build custom software and practical applications based on specific business requirements—ranging from backend APIs and database-driven business tools to web applications and desktop utilities.
+            </p>
+            <p>
+              Whether working with a startup founder, a small business, or a development agency, I prioritize clear communication, dependable delivery, and maintainable code.
+            </p>
+          </div>
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-label">Degree</span>
+              <span class="info-value">BSc IT — RADAV College</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Current Focus</span>
+              <span class="info-value">Backend &amp; Web Applications</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Location</span>
+              <span class="info-value">Bhandup (W), Mumbai</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Languages</span>
+              <span class="info-value">English, Hindi, Marathi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Services</div>
+          <h2 class="section-title">How I Can Help Your Business</h2>
+          <p class="section-subtitle">Practical development services tailored for startups, agencies, and growing businesses.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card" style="grid-column: 1 / -1; border-color: var(--border-strong);">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>Custom Software Development</h3>
+            <p style="margin-bottom: 14px;">
+              I build tailored software applications designed around your business needs, workflows, and challenges. Each solution is designed around your specific business requirements to help streamline operations.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 20px; font-size: 0.88rem; color: var(--text);">
+              <div>• Billing and invoicing software</div>
+              <div>• CRM and customer management systems</div>
+              <div>• Inventory and stock management applications</div>
+              <div>• Employee and attendance management systems</div>
+              <div>• Business dashboards and reporting systems</div>
+              <div>• Database-driven business applications</div>
+              <div>• Workflow automation tools</div>
+              <div>• REST APIs and backend systems</div>
+              <div>• Internal company management software</div>
+              <div>• Existing software improvements &amp; features</div>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Python Backend &amp; APIs</h3>
+            <p>Clean, structured Python backend logic, REST APIs, and data processing pipelines built for reliability.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3>Database &amp; Reporting Tools</h3>
+            <p>Structured data storage, admin dashboards, and automated reporting systems for clear business visibility.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3>Workflow &amp; Billing Utilities</h3>
+            <p>Custom inventory, record management, reminder, and billing tools to streamline daily operations.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <h3>Bug Fixes &amp; Enhancements</h3>
+            <p>Debugging existing Python scripts or web apps, resolving bottlenecks, and adding new features cleanly.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Website &amp; Backend Integration</h3>
+            <p>Connecting frontend interfaces with Python backends, JSON/API endpoints, and automated workflows.</p>
+          </article>
+        </div>
+        <div style="margin-top: 28px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-muted); font-size: 0.92rem;">
+          <strong style="color: var(--white);">Pricing Policy:</strong> Every project is different. Pricing is determined after understanding your requirements, project scope, complexity, and expected deliverables. Contact me to discuss your project and receive a customized quotation.
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Selected Work</div>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Practical applications built with Python, backend APIs, and structured data handling.</p>
+        </div>
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-preview">
+              <span class="project-category">College Project • Python &amp; NLP</span>
+              <div class="preview-mock">predict("Win a free prize now!") → SPAM</div>
+            </div>
+            <div class="project-body">
+              <h3>SMS Spam Filter — Text Classifier</h3>
+              <p class="project-summary">
+                Python web app that classifies SMS messages as spam or legitimate in real time using text preprocessing.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Pandas</span>
+                <span class="tech-tag">Scikit-learn</span>
+                <span class="tech-tag">Streamlit</span>
+                <span class="tech-tag">NLP</span>
+              </div>
+              <button class="btn btn-secondary btn-sm view-details-btn" data-project="spam-filter">View Details</button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview">
+              <span class="project-category">Individual Project • Desktop Utility</span>
+              <div class="preview-mock">[Reminder Thread] 10:30 AM → Client Call</div>
+            </div>
+            <div class="project-body">
+              <h3>To-Do List App with Real-Time Reminders</h3>
+              <p class="project-summary">
+                Task management application featuring background reminder threads, desktop popup notifications, and persistent JSON storage.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">plyer</span>
+                <span class="tech-tag">threading</span>
+                <span class="tech-tag">JSON</span>
+              </div>
+              <button class="btn btn-secondary btn-sm view-details-btn" data-project="todo-app">View Details</button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview">
+              <span class="project-category">Individual Project • Management System</span>
+              <div class="preview-mock">Books: [Add] [Search] [Borrow] [Return]</div>
+            </div>
+            <div class="project-body">
+              <h3>Library Management System</h3>
+              <p class="project-summary">
+                Menu-driven record management system for tracking book inventory, borrowing, and returns with persistent file storage.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">JSON</span>
+                <span class="tech-tag">File Handling</span>
+              </div>
+              <button class="btn btn-secondary btn-sm view-details-btn" data-project="library-system">View Details</button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview">
+              <span class="project-category">Business Software • Full-Stack</span>
+              <div class="preview-mock">POST /api/invoices → 201 Created</div>
+            </div>
+            <div class="project-body">
+              <h3>Billing &amp; Business Management Software</h3>
+              <p class="project-summary">
+                A business billing and management application developed to support structured billing workflows and business data management.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">Streamlit</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">SQLAlchemy</span>
+                <span class="tech-tag">Pydantic</span>
+              </div>
+              <button class="btn btn-secondary btn-sm view-details-btn" data-project="billing-software">View Details</button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-preview">
+              <span class="project-category">Python Application • Data Analysis</span>
+              <div class="preview-mock">CSV Upload → Queue → ML Categorize</div>
+            </div>
+            <div class="project-body">
+              <h3>Expense Analyzer</h3>
+              <p class="project-summary">
+                A transaction categorization platform that processes CSV bank statement uploads asynchronously and categorizes expenses using a Python ML service.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">Redis</span>
+                <span class="tech-tag">BullMQ</span>
+              </div>
+              <button class="btn btn-secondary btn-sm view-details-btn" data-project="expense-analyzer">View Details</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Technical Stack</div>
+          <h2 class="section-title">Skills &amp; Technologies</h2>
+          <p class="section-subtitle">Core languages, libraries, and tools I use to build and ship software.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Programming &amp; Core Python</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">Object-Oriented Programming (OOP)</span>
+              <span class="skill-pill">Problem Solving</span>
+              <span class="skill-pill">JSON &amp; File Handling</span>
+              <span class="skill-pill">threading</span>
+              <span class="skill-pill">datetime &amp; os</span>
+              <span class="skill-pill">plyer</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Backend &amp; Databases</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">PostgreSQL</span>
+              <span class="skill-pill">SQLAlchemy</span>
+              <span class="skill-pill">Pydantic</span>
+              <span class="skill-pill">Streamlit</span>
+              <span class="skill-pill">Pandas</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Tools &amp; Workflow</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">VS Code</span>
+              <span class="skill-pill">Git</span>
+              <span class="skill-pill">GitHub</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Professional Strengths</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Critical Thinking</span>
+              <span class="skill-pill">Self-Motivated</span>
+              <span class="skill-pill">Open to Feedback</span>
+              <span class="skill-pill">Continuous Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section id="background" class="alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Background</div>
+          <h2 class="section-title">Work Experience &amp; Education</h2>
+          <p class="section-subtitle">Practical software development experience, academic foundation, and ongoing specialization.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-card" style="grid-column: 1 / -1;">
+            <span class="timeline-badge">Work Experience</span>
+            <h3>Software Developer Trainee — ISHA System and Software</h3>
+            <p style="font-size: 0.92rem; font-weight: 600; color: var(--accent); margin-bottom: 8px;">Project: Billing &amp; Business Management Software</p>
+            <p style="margin-bottom: 12px;">
+              Worked on the development, testing, packaging, and deployment preparation of a business billing and management application using Python.
+            </p>
+            <ul style="padding-left: 18px; color: var(--text-muted); font-size: 0.9rem; display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px;">
+              <li>Developed and maintained backend functionality using FastAPI.</li>
+              <li>Worked on business billing workflows and database-driven application functionality.</li>
+              <li>Implemented data validation and database integration.</li>
+              <li>Worked on application testing, debugging, and quality assurance.</li>
+              <li>Assisted with Windows application packaging and deployment preparation.</li>
+              <li>Worked with PostgreSQL database configuration and application deployment troubleshooting.</li>
+            </ul>
+            <div class="tech-tags" style="margin-bottom: 0;">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">Streamlit</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">SQLAlchemy</span>
+              <span class="tech-tag">Pydantic</span>
+              <span class="tech-tag">PyInstaller</span>
+            </div>
+          </div>
+          <div class="timeline-card">
+            <span class="timeline-badge">Education</span>
+            <h3>BSc Information Technology</h3>
+            <p>RADAV College, Mumbai — Built a strong foundation in programming, software logic, and Object-Oriented Programming.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Credentials</div>
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-subtitle">Verified technical assessments and certifications.</p>
+        </div>
+        <div class="timeline" style="grid-template-columns: 1fr;">
+          <div class="timeline-card" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+            <div>
+              <span class="timeline-badge">HackerRank • July 2026</span>
+              <h3>Python (Basic)</h3>
+              <p>Issued by HackerRank — Completed July 2026.</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="assets/documents/python_certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Certificate</a>
+              <a href="assets/documents/python_certificate.pdf" download="Yash_Kadam_Python_Basic_Certificate.pdf" class="btn btn-secondary btn-sm">Download Certificate</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW I WORK -->
+    <section id="process">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Workflow</div>
+          <h2 class="section-title">How I Work</h2>
+          <p class="section-subtitle">A structured, transparent process from initial discussion to delivery. Project timelines and deliverables depend on scope and complexity.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-num">01</div>
+            <h3>Requirement Discussion</h3>
+            <p>Understanding your business goals, workflows, and technical needs.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">02</div>
+            <h3>Scope &amp; Proposal</h3>
+            <p>Defining clear deliverables, scope boundaries, and a customized quotation.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">03</div>
+            <h3>UI &amp; System Planning</h3>
+            <p>Designing the database schema, API structure, and user interface flow.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">04</div>
+            <h3>Development</h3>
+            <p>Building the backend logic, database integration, and frontend interface.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">05</div>
+            <h3>Testing &amp; Validation</h3>
+            <p>Verifying functionality, data validation, and edge-case handling.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">06</div>
+            <h3>Delivery &amp; Deployment</h3>
+            <p>Deploying or packaging the application for your environment.</p>
+          </div>
+          <div class="process-step">
+            <div class="step-num">07</div>
+            <h3>Maintenance &amp; Support</h3>
+            <p>Ongoing updates, bug fixes, and enhancements if agreed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">FAQ</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">Clear answers about my services, pricing approach, and development workflow.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What type of software can you develop?</summary>
+            <p>I develop custom Python backend systems, REST APIs, database-driven business web applications, billing and management tools, workflow automation utilities, and admin dashboards.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you build custom business applications?</summary>
+            <p>Yes. Every application is designed around your specific business requirements, workflows, and data rather than forcing your team into a generic template.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you improve existing software?</summary>
+            <p>Yes. I can help debug existing Python applications, fix issues, integrate databases or APIs, and add new features to your current codebase.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is project pricing determined?</summary>
+            <p>Every project is different. Pricing is determined after understanding your requirements, project scope, complexity, and expected deliverables. Contact me to discuss your project and receive a customized quotation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you provide ongoing maintenance?</summary>
+            <p>Yes, ongoing maintenance, bug fixes, and feature enhancements can be arranged if agreed upon as part of the project scope.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the development process work?</summary>
+            <p>We start with a requirement discussion, followed by scope &amp; proposal, UI and system planning, development, testing &amp; validation, and delivery/deployment.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Get In Touch</div>
+          <h2 class="section-title">Let's Discuss Your Project</h2>
+          <p class="section-subtitle">Open to freelance projects, backend development work, and agency collaborations.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-details">
+            <a href="mailto:yashkadam1157@gmail.com" class="contact-item">
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value">yashkadam1157@gmail.com</div>
+              </div>
+            </a>
+            <a href="tel:+919372354580" class="contact-item">
+              <div>
+                <div class="contact-item-label">Phone / WhatsApp</div>
+                <div class="contact-item-value">+91 9372354580</div>
+              </div>
+            </a>
+            <a href="https://github.com/Yash2910-7" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent); flex-shrink: 0;" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <div>
+                <div class="contact-item-label">GitHub</div>
+                <div class="contact-item-value">github.com/Yash2910-7</div>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/yash-kadam-8229b135a/" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent); flex-shrink: 0;" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              <div>
+                <div class="contact-item-label">LinkedIn</div>
+                <div class="contact-item-value">Yash Kadam</div>
+              </div>
+            </a>
+            <a href="assets/documents/Yash_Kadam_Python_Backend_Developer_Resume.pdf" download="Yash_Kadam_Python_Backend_Developer_Resume.pdf" class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent); flex-shrink: 0;" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+              <div>
+                <div class="contact-item-label">Resume</div>
+                <div class="contact-item-value">Download PDF</div>
+              </div>
+            </a>
+            <div class="contact-item">
+              <div>
+                <div class="contact-item-label">Location</div>
+                <div class="contact-item-value">Bhandup (W), Mumbai, Maharashtra, India</div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name *</label>
+                <input type="text" id="name" name="name" placeholder="John Doe" required />
+              </div>
+              <div class="form-group">
+                <label for="company">Company Name (Optional)</label>
+                <input type="text" id="company" name="company" placeholder="Acme Corp" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="john@company.com" required />
+              </div>
+              <div class="form-group">
+                <label for="timeline">Preferred Timeline (Optional)</label>
+                <input type="text" id="timeline" name="timeline" placeholder="e.g., 2–4 weeks" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="projectType">Project Type *</label>
+              <select id="projectType" name="projectType" required>
+                <option value="">Select a service</option>
+                <option value="Custom Software Development">Custom Software Development</option>
+                <option value="Business Management Software">Business Management Software</option>
+                <option value="Billing or Invoicing System">Billing or Invoicing System</option>
+                <option value="CRM">CRM</option>
+                <option value="Inventory Management">Inventory Management</option>
+                <option value="Backend/API Development">Backend/API Development</option>
+                <option value="Web Application">Web Application</option>
+                <option value="Existing Software Improvements">Existing Software Improvements</option>
+                <option value="Bug Fixing and Maintenance">Bug Fixing and Maintenance</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Project Details *</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about what you're building or the problem you need solved..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%;">Send Inquiry via Email</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <a href="#home" class="brand">
+          <span class="brand-mark">YK</span>
+          <span>Yash Kadam</span>
+        </a>
+        <p class="copyright" style="margin-top: 6px;">Freelance Python Developer • Mumbai, India</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="https://github.com/Yash2910-7" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/yash-kadam-8229b135a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:yashkadam1157@gmail.com">Email</a>
+      </div>
+      <p class="copyright">&copy; <span id="year"></span> Yash Kadam. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="project-category" id="modalCategory"></span>
+          <h3 id="modalTitle" style="margin-top: 10px; color: var(--white); font-size: 1.35rem;"></h3>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close project details">&times;</button>
+      </div>
+      <div class="modal-section">
+        <h4>Purpose</h4>
+        <p id="modalPurpose"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Solution Implemented</h4>
+        <p id="modalSolution"></p>
+      </div>
+      <div class="modal-section">
+        <h4>My Contribution &amp; Status</h4>
+        <p id="modalContribution"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Key Features</h4>
+        <ul id="modalFeatures"></ul>
+      </div>
+      <div class="modal-section">
+        <h4>Technologies</h4>
+        <div class="tech-tags" id="modalTech" style="margin-top: 8px; margin-bottom: 0;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isOpen = forceClose ? false : !mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    hamburgerBtn.addEventListener('click', () => toggleMobileMenu());
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) {
+          current = sec.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+
+    // Project details modal
+    const projectData = {
+      'spam-filter': {
+        category: 'College Project • Python & NLP',
+        title: 'SMS Spam Filter — Text Classifier',
+        purpose: 'Automatically identify and filter unwanted spam SMS messages from legitimate messages.',
+        solution: 'Built a text classification pipeline using NLP preprocessing and vectorization, trained Naive Bayes and Logistic Regression models, and wrapped the predictor in a Streamlit web interface.',
+        contribution: 'Built independently as a college project (Completed).',
+        features: [
+          'Text cleaning and vectorization using NLP techniques',
+          'Trained and compared Naive Bayes and Logistic Regression classifiers',
+          'Evaluated model performance using accuracy, precision, recall, and F1-score',
+          'Interactive Streamlit interface for real-time message prediction'
+        ],
+        tech: ['Python', 'Pandas', 'Scikit-learn', 'Streamlit', 'NLP']
+      },
+      'todo-app': {
+        category: 'Individual Project • Desktop Utility',
+        title: 'To-Do List App with Real-Time Reminders',
+        purpose: 'Provide a lightweight task manager that actively notifies users of upcoming deadlines.',
+        solution: 'Developed a Python application with persistent JSON storage and a background threading loop that triggers native desktop notifications via plyer.',
+        contribution: 'Designed and built independently (Completed).',
+        features: [
+          'Add, view, complete, and delete tasks',
+          'Real-time desktop popup notifications using plyer',
+          'Background reminder checker powered by Python threading',
+          'Persistent task storage using JSON file handling'
+        ],
+        tech: ['Python', 'plyer', 'threading', 'JSON']
+      },
+      'library-system': {
+        category: 'Individual Project • Management System',
+        title: 'Library Management System',
+        purpose: 'Digitize basic book inventory and borrow/return tracking without requiring a heavy database server.',
+        solution: 'Created a menu-driven Python application with structured file-based JSON storage for managing book records and lending status.',
+        contribution: 'Designed and built independently (Completed).',
+        features: [
+          'Add, search, and remove book records',
+          'Borrow and return tracking with persistent file storage',
+          'Clean menu-driven CLI navigation'
+        ],
+        tech: ['Python', 'JSON', 'File Handling']
+      },
+      'billing-software': {
+        category: 'Business Software • Full-Stack Application',
+        title: 'Billing & Business Management Software',
+        purpose: 'Support structured billing workflows, invoice generation, and centralized business data management.',
+        solution: 'Developed a database-backed application with a FastAPI REST backend, SQLAlchemy ORM models, Pydantic validation, PostgreSQL storage, and a Streamlit interface.',
+        contribution: 'Contributed as a Software Developer Trainee at ISHA System and Software — worked on FastAPI backend, billing workflows, DB integration, testing, and Windows packaging.',
+        features: [
+          'Invoice and billing management workflows',
+          'Database-backed business records with PostgreSQL and SQLAlchemy',
+          'API-driven backend architecture with FastAPI',
+          'Request and schema validation using Pydantic',
+          'Reporting and administrative functionality'
+        ],
+        tech: ['Python', 'FastAPI', 'Streamlit', 'PostgreSQL', 'SQLAlchemy', 'Pydantic']
+      },
+      'expense-analyzer': {
+        category: 'Python Application • Data Analysis',
+        title: 'Expense Analyzer',
+        purpose: 'Automate the categorization of large CSV bank statement uploads without blocking the user.',
+        solution: 'Built an asynchronous processing pipeline where an Express API queues uploaded CSV files via BullMQ and Redis, a background worker parses transactions and calls a Python ML categorization service, and results are persisted in MongoDB.',
+        contribution: 'Developed the asynchronous backend integration and transaction categorization pipeline.',
+        features: [
+          'CSV bank statement upload with header validation and rate-limiting',
+          'Asynchronous job queue and worker processing using BullMQ and Redis',
+          'Automated transaction categorization via a Python ML service',
+          'Batched persistence of categorized transactions in MongoDB'
+        ],
+        tech: ['Python', 'Node.js', 'Express', 'MongoDB', 'Redis', 'BullMQ']
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+    const modalClose = document.getElementById('modalClose');
+    let lastFocusedEl = null;
+
+    document.querySelectorAll('.view-details-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const data = projectData[btn.dataset.project];
+        if (!data) return;
+        lastFocusedEl = btn;
+        document.getElementById('modalCategory').textContent = data.category;
+        document.getElementById('modalTitle').textContent = data.title;
+        document.getElementById('modalPurpose').textContent = data.purpose;
+        document.getElementById('modalSolution').textContent = data.solution;
+        document.getElementById('modalContribution').textContent = data.contribution;
+
+        const featuresList = document.getElementById('modalFeatures');
+        featuresList.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
+
+        const techContainer = document.getElementById('modalTech');
+        techContainer.innerHTML = data.tech.map(t => `<span class="tech-tag">${t}</span>`).join('');
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        modalClose.focus();
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      if (lastFocusedEl) lastFocusedEl.focus();
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    // Contact form validation & honest mailto fallback
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formStatus.className = 'form-status';
+      formStatus.textContent = '';
+
+      const name = document.getElementById('name').value.trim();
+      const company = document.getElementById('company').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const timeline = document.getElementById('timeline').value.trim();
+      const projectType = document.getElementById('projectType').value;
+      const message = document.getElementById('message').value.trim();
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !projectType || !message) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Please fill in all required fields marked with *.';
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const subject = encodeURIComponent(`Project Inquiry: ${projectType} — ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nCompany: ${company || 'Not specified'}\nEmail: ${email}\nProject Type: ${projectType}\nPreferred Timeline: ${timeline || 'Not specified'}\n\nMessage:\n${message}`
+      );
+
+      window.location.href = `mailto:yashkadam1157@gmail.com?subject=${subject}&body=${body}`;
+
+      formStatus.className = 'form-status success';
+      formStatus.textContent = 'Opening your default email client with your inquiry details. If it does not open, email yashkadam1157@gmail.com directly.';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
